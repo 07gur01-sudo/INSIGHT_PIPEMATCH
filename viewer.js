@@ -144,8 +144,8 @@ function draw(){
 function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;draw();});}
 // 조작이 끝나고 잠시 뒤 고해상도로 다시 그린다
 function settle(){clearTimeout(settleTimer);settleTimer=setTimeout(()=>{fast=false;queue();},160);}
-function rebuild(){if(m)mesh=PipeGeometry.mesh(m,cut,ex);queue();}
-function reset(){yaw=.38;elev=.5;zoom=1;queue();}
+function rebuild(){hideReading();if(m)mesh=PipeGeometry.mesh(m,cut,ex);queue();}
+function reset(){hideReading();yaw=.38;elev=.5;zoom=1;queue();}
 
 function select(i,face=false){
  selected=i;target=null;$('pointPicker').value=String(i);const r=rows[i];$('info').replaceChildren();
@@ -154,43 +154,51 @@ function select(i,face=false){
  const detail=document.createElement('p');detail.style.whiteSpace='pre-line';
  detail.textContent=`${r.extra?'추가 측정':r.group+'층'} · ${r.n}번\n측정 Z: ${r.zMeasured.toFixed(2)} mm\n엔코더 Z: ${r.z.toFixed(2)} mm\n각도 θ: ${r.theta.toFixed(2)}°\n위치 원본 행: ${r.line}\n${r.file}\n${r.sheet}!${r.cell}`;
  $('info').append(detail);
- if(face){$('pointsVisible').checked=true;elev=0;yaw=Math.PI/2-r.theta*Math.PI/180;if(!allowed(r)){cut=0;$('cutaway').value='0';rebuild();}}
+ if(face){hideReading();$('pointsVisible').checked=true;elev=0;yaw=Math.PI/2-r.theta*Math.PI/180;if(!allowed(r)){cut=0;$('cutaway').value='0';rebuild();}}
  queue();
 }
-function hover(e){
- const out=$('hoverReading');out.hidden=true;
- if(!m||!depth||!w)return;
+// 두께 표시창: 마우스 바로 위에 뜬다. 올리면 따라다니고, 누르면 그 자리에 고정된다.
+let pinned=false;
+function reading(e,radius){
+ if(!m||!depth||!w)return null;
  const box=c.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*w/box.width),y=Math.floor((e.clientY-box.top)*h/box.height);
- if(x<0||x>=w||y<0||y>=h)return;
- const hit=hits.find(p=>Math.hypot(p.x-x,p.y-y)<5*S);
- let z,a,t,label;
- if(hit){const p=rows[hit.i];z=p.zMeasured;a=p.theta;t=p.t;label='실측';}
- else{
-  const k=y*w+x,d=depth[k];if(!Number.isFinite(d)||surfaceKinds[k]!==0)return;
-  const sx=(x+.5-w/2)*d/(1.207*h),sy=(h/2-y-.5)*d/(1.207*h);
-  const world=right.map((v,i)=>v*sx+up[i]*sy+toward[i]*(distance-d));
-  z=m.L/2-world[1];a=(Math.atan2(world[2],world[0])*180/Math.PI+360)%360;t=m.sample(a,z);label='보간';
-  if(t===null)return;
- }
- out.textContent=label+' '+t.toFixed(2)+' mm · Z '+z.toFixed(1)+' mm · θ '+a.toFixed(1)+'°';out.hidden=false;
+ if(x<0||x>=w||y<0||y>=h)return null;
+ const hit=hits.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];
+ if(hit&&hit.d<radius*S){const p=rows[hit.i];return {i:hit.i,text:'실측 '+p.t.toFixed(2)+' mm · Z '+p.zMeasured.toFixed(1)+' mm · θ '+p.theta.toFixed(1)+'°'};}
+ const k=y*w+x,d=depth[k];if(!Number.isFinite(d)||surfaceKinds[k]!==0)return null;
+ const sx=(x+.5-w/2)*d/(1.207*h),sy=(h/2-y-.5)*d/(1.207*h);
+ const world=right.map((v,i)=>v*sx+up[i]*sy+toward[i]*(distance-d));
+ const z=m.L/2-world[1],a=(Math.atan2(world[2],world[0])*180/Math.PI+360)%360,t=m.sample(a,z);
+ if(t===null)return null;
+ return {i:-1,text:'보간 '+t.toFixed(2)+' mm · Z '+z.toFixed(1)+' mm · θ '+a.toFixed(1)+'°'};
 }
-c.onpointerleave=()=>$('hoverReading').hidden=true;
+function showReading(e,r){
+ const out=$('hoverReading'),box=c.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ out.textContent=r.text;out.hidden=false;
+ const half=out.offsetWidth/2+6,below=y-out.offsetHeight-16<0;
+ out.style.left=Math.max(half,Math.min(box.width-half,x))+'px';out.style.top=y+'px';
+ out.classList.toggle('below',below);
+}
+function hideReading(){pinned=false;$('hoverReading').hidden=true;$('hoverReading').classList.remove('pinned');}
+function hover(e){const r=reading(e,5);if(r){pinned=false;$('hoverReading').classList.remove('pinned');showReading(e,r);}else if(!pinned)$('hoverReading').hidden=true;}
+c.onpointerleave=()=>{if(!pinned)$('hoverReading').hidden=true;};
 c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,yaw,elev};c.setPointerCapture(e.pointerId);};
 c.onpointermove=e=>{
  if(!drag){hover(e);return;}
- if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=5){fast=true;clearTimeout(settleTimer);$('hoverReading').hidden=true;}
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=5){fast=true;clearTimeout(settleTimer);hideReading();}
  yaw=drag.yaw-(e.clientX-drag.x)*.008;elev=Math.max(-1.57,Math.min(1.57,drag.elev+(e.clientY-drag.y)*.008));queue();
 };
 c.onpointerup=e=>{
  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5){
-  const box=c.getBoundingClientRect(),x=(e.clientX-box.left)*w/box.width,y=(e.clientY-box.top)*h/box.height,hit=hits.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d)[0];
-  if(hit&&hit.d<12*S)select(hit.i);
+  const r=reading(e,12);
+  if(r){if(r.i>=0)select(r.i);showReading(e,r);pinned=true;$('hoverReading').classList.add('pinned');}
+  else hideReading();
  }
  drag=null;if(fast)settle();
 };
 c.onpointercancel=()=>{drag=null;if(fast)settle();};
-c.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(2,zoom*Math.exp(-e.deltaY*.001)));fast=true;queue();settle();};
-$('resetView').onclick=reset;$('viewEnd').onclick=()=>{elev=Math.PI/2;queue();};$('viewSide').onclick=()=>{elev=0;queue();};
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(2,zoom*Math.exp(-e.deltaY*.001)));fast=true;hideReading();queue();settle();};
+$('resetView').onclick=reset;$('viewEnd').onclick=()=>{hideReading();elev=Math.PI/2;queue();};$('viewSide').onclick=()=>{hideReading();elev=0;queue();};
 $('material').onchange=queue;$('pointsVisible').onchange=queue;$('dimensionsVisible').onchange=queue;
 $('cutaway').onchange=e=>{cut=+e.target.value;rebuild();};
 $('exaggeration').onchange=e=>{ex=+e.target.value;$('scaleNote').textContent=ex===1?'실제 비율 ×1':`두께 변화 ×${ex} 강조 · 수치·색상은 실측값`;rebuild();};
