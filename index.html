@@ -1,947 +1,305 @@
-<!DOCTYPE html><html class="dark" lang="ko"><head>
+<!doctype html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>HYUNDAI HYDROGEN | 27-Year FCEV Tech &amp; Heritage Analytics Dashboard</title>
-<!-- Google Fonts: Space Grotesk & Noto Sans KR -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS v3 with plugins -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<!-- Tailwind Configuration verbatim as defined in Design System -->
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "background": "#0b1326",
-            "border-cyan-subtle": "rgba(0, 163, 224, 0.35)",
-            "hydrogen-cyan": "#00A3E0",
-            "primary": "#81cfff",
-            "aero-silver": "#F8FAFC",
-            "on-tertiary-container": "#00354a",
-            "secondary-fixed-dim": "#abc7ff",
-            "inverse-on-surface": "#283044",
-            "surface-container-low": "#131b2e",
-            "on-tertiary-fixed-variant": "#004c69",
-            "primary-fixed": "#c6e7ff",
-            "border-glass": "rgba(255, 255, 255, 0.12)",
-            "surface-container": "#171f33",
-            "on-primary-fixed": "#001e2d",
-            "surface-glass": "rgba(15, 23, 42, 0.72)",
-            "tertiary-container": "#00a4dc",
-            "surface-variant": "#2d3449",
-            "surface-container-high": "#222a3d",
-            "on-error-container": "#ffdad6",
-            "inverse-primary": "#00658d",
-            "on-error": "#690005",
-            "tertiary-fixed": "#c4e7ff",
-            "surface-container-highest": "#2d3449",
-            "on-secondary-fixed": "#001b3f",
-            "on-surface-variant": "#bdc8d1",
-            "tertiary": "#7bd0ff",
-            "on-primary": "#00344b",
-            "secondary-container": "#28497d",
-            "surface-dim": "#0b1326",
-            "dark-slate": "#0F172A",
-            "pure-white": "#FFFFFF",
-            "on-secondary-fixed-variant": "#25467a",
-            "hyundai-deep-navy": "#002C5F",
-            "text-muted": "#94A3B8",
-            "on-secondary": "#052f62",
-            "inverse-surface": "#dae2fd",
-            "secondary-fixed": "#d7e3ff",
-            "surface-container-lowest": "#060e20",
-            "surface-tint": "#81cfff",
-            "primary-container": "#00a3e0",
-            "tertiary-fixed-dim": "#7bd0ff",
-            "secondary": "#abc7ff",
-            "on-surface": "#dae2fd",
-            "on-tertiary-fixed": "#001e2c",
-            "outline": "#88929b",
-            "error-container": "#93000a",
-            "on-tertiary": "#00354a",
-            "on-secondary-container": "#9ab9f4",
-            "primary-fixed-dim": "#81cfff",
-            "surface-bright": "#31394d",
-            "error": "#ffb4ab",
-            "on-primary-fixed-variant": "#004c6b",
-            "on-background": "#dae2fd",
-            "hydrogen-glow": "#38BDF8",
-            "carbon-accent": "#090E17",
-            "surface": "#0b1326",
-            "outline-variant": "#3e4850",
-            "on-primary-container": "#00354b"
-          },
-          "borderRadius": {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
-          },
-          "spacing": {
-            "margin-mobile": "1.25rem",
-            "space-xs": "0.25rem",
-            "gutter-mobile": "1rem",
-            "margin-tablet": "2rem",
-            "gutter": "1.5rem",
-            "space-lg": "1.5rem",
-            "space-3xl": "6rem",
-            "space-2xl": "4rem",
-            "space-sm": "0.5rem",
-            "margin": "4rem",
-            "space-md": "1rem",
-            "space-xl": "2.5rem"
-          },
-          "fontFamily": {
-            "body-sm": ["Noto Sans"],
-            "label-code": ["Space Grotesk"],
-            "body-lg": ["Noto Sans"],
-            "headline-sm": ["Noto Sans"],
-            "display-hero": ["Space Grotesk"],
-            "headline-lg-mobile": ["Space Grotesk"],
-            "body-md": ["Noto Sans"],
-            "headline-md": ["Noto Sans"],
-            "label-badge": ["Space Grotesk"],
-            "headline-lg": ["Space Grotesk"],
-            "display-hero-mobile": ["Space Grotesk"]
-          },
-          "fontSize": {
-            "body-sm": ["14px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400" }],
-            "label-code": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }],
-            "body-lg": ["18px", { "lineHeight": "30px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "600" }],
-            "display-hero": ["64px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-            "body-md": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
-            "headline-md": ["26px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "label-badge": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "700" }],
-            "headline-lg": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-            "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
-          }
-        }
-      }
-    }
-  </script>
-<style>
-    /* Atmospheric Tech Background & Glow Utilities */
-    body {
-      background-color: #0b1326;
-      background-image: 
-        radial-gradient(circle at 18% 12%, rgba(0, 44, 95, 0.45) 0%, transparent 40%),
-        radial-gradient(circle at 82% 35%, rgba(0, 163, 224, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(0, 44, 95, 0.35) 0%, transparent 50%);
-      color: #dae2fd;
-      overflow-x: hidden;
-    }
-
-    .hydro-glow-subtle {
-      box-shadow: 0 0 20px -5px rgba(0, 163, 224, 0.25);
-    }
-    .hydro-glow-bloom {
-      box-shadow: 0 0 35px 0px rgba(0, 163, 224, 0.45);
-    }
-    .hydro-border-glow {
-      box-shadow: inset 0 0 15px rgba(0, 163, 224, 0.15), 0 0 20px rgba(0, 163, 224, 0.2);
-    }
-    .glass-tier-1 {
-      background-color: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-    }
-    .glass-tier-2 {
-      background-color: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(0, 163, 224, 0.25);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-  </style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PipeMatch · 배관 두께 3D 검사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen bg-background text-on-background antialiased selection:bg-hydrogen-cyan selection:text-carbon-accent">
-<!-- TopNavBar (Derived verbatim from Shared Components JSON) -->
-<header class="fixed top-0 left-0 w-full z-50 bg-surface-glass dark:bg-surface-glass backdrop-blur-md border-b border-border-glass shadow-sm">
-<div class="flex justify-between items-center w-full px-space-lg md:px-margin max-w-[1320px] mx-auto h-20">
-<!-- Brand Logo / Product Name Anchor -->
-<div class="flex items-center gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-hydrogen-cyan flex items-center justify-center text-carbon-accent font-label-code font-bold hydro-glow-bloom">
-<span class="material-symbols-outlined text-headline-sm" data-icon="electric_bolt">electric_bolt</span>
-</div>
-<div class="flex flex-col">
-<span class="text-headline-sm font-headline-lg font-bold tracking-tight text-pure-white dark:text-pure-white leading-tight">HYUNDAI HYDROGEN</span>
-<span class="font-label-code text-[10px] text-primary tracking-widest uppercase">Tech &amp; Heritage Intelligence System</span>
-</div>
-</div>
-<!-- Navigation Links (Active logic matches current overarching 27-yr showcase) -->
-<nav class="hidden lg:flex items-center gap-space-lg text-label-code font-label-code">
-<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-pure-white transition-colors duration-200" href="#mercury">도전의 서막 1998</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-pure-white transition-colors duration-200" href="#polaris">독자 개발 2004</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-pure-white transition-colors duration-200" href="#tucson">세계 최초 양산 2013</a>
-<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-pure-white transition-colors duration-200" href="#nexo">글로벌 리더 넥쏘 2018</a>
-<a class="text-primary dark:text-primary border-b-2 border-primary pb-1 font-bold" href="#initium">미래 비전 이니시움 2024</a>
-</nav>
-<!-- Trailing Action Buttons & Icons (Verbatim from JSON) -->
-<div class="flex items-center gap-space-sm">
-<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label-code font-label-code bg-surface-container border border-border-glass text-aero-silver hover:text-primary dark:hover:text-primary transition-all duration-200" type="button">
-<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
-<span>기술 백서</span>
-</button>
-<button class="px-3.5 py-1.5 rounded-lg text-label-code font-label-code bg-primary-container text-carbon-accent font-bold hover:brightness-110 hydro-glow-subtle transition-transform active:scale-95 duration-150 flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-sm" data-icon="play_circle">play_circle</span>
-<span>수소 비전 영상</span>
-</button>
-<div class="flex items-center gap-1 ml-1 border-l border-border-glass pl-2 text-on-surface-variant">
-<button class="p-1.5 rounded hover:text-pure-white transition-colors" title="Language" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="language">language</span>
-</button>
-<button class="p-1.5 rounded hover:text-pure-white transition-colors" title="Share" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
-</button>
-</div>
-</div>
-</div>
+<body>
+
+<header class="topbar">
+  <h1 class="brand">
+    <a href="index.html">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14 2.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#c8322f" stroke-width="5"/></svg>
+      PipeMatch
+    </a>
+  </h1>
+  <p class="tagline">엔코더 위치와 초음파 두께를 연결해 배관을 3D로 봅니다</p>
+  <p class="privacy">파일은 이 브라우저 안에서만 처리됩니다</p>
 </header>
-<!-- Main Canvas Container -->
-<main class="pt-28 pb-space-3xl max-w-[1320px] mx-auto px-space-md md:px-margin flex flex-col gap-space-2xl">
-<!-- Hero / Title & Dashboard Command Bar -->
-<section class="flex flex-col gap-space-md mt-space-sm border-b border-border-glass pb-space-xl">
-<div class="flex flex-wrap items-center justify-between gap-space-sm">
-<div class="flex items-center gap-space-xs">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-badge text-label-badge bg-hyundai-deep-navy/80 text-primary border border-border-cyan-subtle">
-<span class="w-2 h-2 rounded-full bg-hydrogen-cyan mr-1.5 animate-ping"></span>
-            FCEV ARCHIVE LIVE ENGINE v4.8
+
+<main class="workspace">
+
+  <!-- 왼쪽: 입력 -->
+  <aside class="rail">
+
+    <section class="card">
+      <h2><span class="step">01</span>측정 데이터</h2>
+      <div class="uploads">
+        <label class="upload">
+          <strong>엔코더 위치 파일</strong>
+          <input id="logFile" type="file" accept=".xlsx,.txt">
+          <span id="logName" class="filename">XLSX 또는 TXT 선택</span>
+        </label>
+        <label class="upload">
+          <strong>두께 측정 엑셀</strong>
+          <input id="excelFile" type="file" accept=".xlsx" multiple>
+          <span id="excelName" class="filename">XLSX 파일 선택</span>
+        </label>
+      </div>
+      <div id="notice" role="status" aria-live="polite">두 파일을 불러오거나 예제로 시작하세요.</div>
+      <button id="demo" class="ghost">예제 데이터로 보기</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">02</span>파이프 기준</h2>
+      <div class="settings">
+        <fieldset>
+          <legend>치수</legend>
+          <label><span>전체 길이</span><span class="field"><input id="length" value="500" type="number" min="1" step="0.1" placeholder="예: 500"><i>mm</i></span></label>
+          <label><span>내경</span><span class="field"><input id="inner" type="number" value="167" min="1"><i>mm</i></span></label>
+          <label><span>기준 외경</span><span class="field"><input id="outer" type="number" value="177" min="1"><i>mm</i></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Z 좌표</legend>
+          <label><span>측정 위치 보정</span><span class="field"><input id="offset" type="number" value="0" step="0.1"><i>mm</i></span></label>
+          <label><span>시작 미측정</span><span class="field"><input id="start" type="number" value="0" min="0"><i>mm</i></span></label>
+          <label><span>끝 미측정</span><span class="field"><input id="end" type="number" value="0" min="0"><i>mm</i></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>허용 오차</legend>
+          <label><span>Z층</span><span class="field"><input id="zt" type="number" value="0.5" min="0" max="10" step="0.1"><i>mm</i></span></label>
+          <label><span>TXT 시작각</span><span class="field"><input id="at" type="number" value="1" min="0" max="10" step="0.1"><i>°</i></span></label>
+        </fieldset>
+        <button id="run">매칭하고 3D 보기</button>
+      </div>
+      <details class="inline-help">
+        <summary>측정 위치 보정 안내</summary>
+        <p>실제 측정 Z = 엔코더 Z + 보정값입니다. 엔코더가 이미 센서의 실제 Z를 출력하면 0으로 둡니다.</p>
+        <p>양 끝 미측정 길이는 허용 구간만 정하고 좌표에 더하지 않습니다. Z=0부터 측정했다면 보정과 시작 미측정을 모두 0으로 설정하세요.</p>
+        <p>각도나 Z 크기순으로 정렬하지 않고 각 층 안의 측정 순서를 유지합니다. Z층 허용 오차는 실제 층 간격보다 작게 설정하세요.</p>
+      </details>
+    </section>
+
+    <section class="card extra">
+      <h2><span class="step">03</span>추가 초음파 측정</h2>
+      <p>최초 매칭이 끝나면 활성화됩니다. 의심 부위를 다시 찍은 엔코더 파일과 두께 엑셀을 넣으면, 기록 순서대로 연결해 표면에 반영합니다.</p>
+      <div class="uploads">
+        <label class="upload">
+          <strong>추가 엔코더 위치 파일</strong>
+          <input id="extraFile" type="file" accept=".xlsx,.txt" disabled>
+          <span id="extraPosName" class="filename">XLSX 또는 TXT 선택</span>
+        </label>
+        <label class="upload">
+          <strong>추가 두께 측정 엑셀</strong>
+          <input id="extraThick" type="file" accept=".xlsx" multiple disabled>
+          <span id="extraThickName" class="filename">XLSX 파일 선택</span>
+        </label>
+      </div>
+      <p id="extraStatus" role="status"></p>
+      <details class="inline-help">
+        <summary>좌표 기준과 한 파일 양식</summary>
+        <p>추가 엔코더의 Z에는 02의 측정 위치 보정이 최초 측정과 똑같이 더해집니다. 원점과 θ=0° 기준선, 회전 방향을 최초 측정과 같게 맞춰 찍으세요.</p>
+        <p>위치 수와 두께 수가 같아야 하며, n번째 위치에 n번째 두께를 연결합니다. 두께 번호가 1부터 다시 시작하지 않아도 됩니다.</p>
+        <p>Z·θ·두께를 직접 적은 엑셀 한 개만 있다면 위치 파일 칸에 넣으세요. 이때 Z는 보정이 끝난 실제 값으로 적습니다.</p>
+        <table class="format" aria-label="한 파일 양식 예시">
+          <thead><tr><th>Z(mm)</th><th>Theta(deg)</th><th>Thickness(mm)</th></tr></thead>
+          <tbody><tr><td>250</td><td>92</td><td>2.20</td></tr></tbody>
+        </table>
+      </details>
+    </section>
+
+  </aside>
+
+  <!-- 오른쪽: 뷰어와 결과 -->
+  <div class="display">
+
+    <section class="empty-view">
+      <svg viewBox="0 0 360 290" aria-hidden="true">
+        <g fill="none" stroke="#7b8a98" stroke-width="1.5">
+          <ellipse cx="190" cy="62" rx="72" ry="22"/>
+          <ellipse cx="190" cy="62" rx="60" ry="17"/>
+          <path d="M118 62v168M262 62v168"/>
+          <path d="M118 230a72 22 0 0 0 144 0"/>
+          <path d="M118 118a72 22 0 0 0 144 0M118 174a72 22 0 0 0 144 0" stroke-dasharray="3 5"/>
+        </g>
+        <g fill="none" stroke="#8492a0" stroke-width="1">
+          <path d="M84 62v168M79 62h10M79 230h10"/>
+          <path d="M84 230l-4-8M84 230l4-8"/>
+        </g>
+        <g font-size="12" fill="#5a6876">
+          <text x="74" y="56" text-anchor="end">Z 0</text>
+          <text x="74" y="244" text-anchor="end">Z +</text>
+          <text x="274" y="58">θ 0°</text>
+        </g>
+        <circle cx="262" cy="62" r="4" fill="#16212b"/>
+        <circle cx="150" cy="136" r="4" fill="#26ab9c"/>
+        <circle cx="190" cy="140" r="4" fill="#f5942e"/>
+        <circle cx="230" cy="136" r="4" fill="#26ab9c"/>
+        <circle cx="150" cy="192" r="4" fill="#1a5cb8"/>
+        <circle cx="190" cy="196" r="4" fill="#d12e30"/>
+        <circle cx="230" cy="192" r="4" fill="#f5942e"/>
+      </svg>
+      <h2>측정 파일 두 개를 넣으면 여기에 파이프가 그려집니다</h2>
+      <p>왼쪽에서 엔코더 위치 파일과 두께 엑셀을 선택하세요. 파일이 없다면 예제 데이터로 먼저 둘러볼 수 있습니다.</p>
+    </section>
+
+    <section id="results" hidden>
+
+      <div class="summary">
+        <div class="sum"><span>측정점</span><strong id="sumCount">0</strong><small id="sumCountNote"></small></div>
+        <button type="button" class="sum" id="sumMinCard" title="3D에서 이 측정점 보기"><span>최소 두께</span><strong><b id="sumMin">–</b><i>mm</i></strong><small id="sumMinNote"></small></button>
+        <button type="button" class="sum" id="sumMaxCard" title="3D에서 이 측정점 보기"><span>최대 두께</span><strong><b id="sumMax">–</b><i>mm</i></strong><small id="sumMaxNote"></small></button>
+        <div class="sum" id="sumWarnCard"><span>경고 기준 미만</span><strong id="sumWarn">0</strong><small id="sumWarnNote"></small></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="결과 보기">
+        <button type="button" role="tab" data-tab="model" aria-selected="true">3D 파이프</button>
+        <button type="button" role="tab" data-tab="plot" aria-selected="false">두께 전개도</button>
+        <button type="button" role="tab" data-tab="groups" aria-selected="false">층별 연결<span id="tabIssue" hidden></span></button>
+        <button type="button" role="tab" data-tab="rows" aria-selected="false">측정값</button>
+      </div>
+
+      <section class="panel model-section" data-pane="model">
+        <div class="panel-head">
+          <div>
+            <h2>실측 두께로 보는 배관</h2>
+            <p>속이 열린 내벽·외벽과 양 끝의 두께 단면</p>
+          </div>
+          <button id="saveImage" class="ghost">현재 화면 PNG 저장</button>
+        </div>
+
+        <div class="viewer-toolbar">
+          <label>표면 <select id="material"><option value="thickness">두께 컬러</option><option value="metal">금속 재질</option></select></label>
+          <label>절개 <select id="cutaway"><option value="0">전체 파이프</option><option value="90">90° 절개</option><option value="180">180° 절개</option></select></label>
+          <label>두께 변화 <select id="exaggeration"><option value="1">실제 비율 ×1</option><option value="5">강조 ×5</option><option value="10">강조 ×10</option></select></label>
+          <span class="toggles">
+            <label><input id="pointsVisible" type="checkbox" checked> 측정점</label>
+            <label><input id="dimensionsVisible" type="checkbox" checked> 치수·좌표</label>
           </span>
-<span class="font-label-code text-label-code text-text-muted">마북 친환경 기술 연구소(Mabuk R&amp;D) 데이터 동기화</span>
-</div>
-<div class="flex items-center gap-space-xs font-label-code text-label-code text-on-surface-variant">
-<span class="material-symbols-outlined text-sm text-hydrogen-cyan" data-icon="schedule">schedule</span>
-<span>기준: 1998 머큐리(Mercury) ~ 2024+ 이니시움(INITIUM)</span>
-</div>
-</div>
-<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
-<div>
-<h1 class="font-display-hero text-headline-lg lg:text-display-hero text-pure-white tracking-tight uppercase">
-            27-YEAR FCEV TECH &amp; HERITAGE
-          </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-2">
-            1998년 머큐리 프로젝트의 아폴로 11호 영감부터 2024년 수소 사회 선봉장 이니시움(INITIUM)까지. 27년간의 집념, 독자 스택 개척 및 금속분리판 세계 최초 양산의 엔지니어링 인포그래픽 아카이브.
-          </p>
-</div>
-<!-- Filter / Segment Navigation Controls -->
-<div class="flex items-center p-1 rounded-lg bg-surface-container border border-border-glass self-start lg:self-end">
-<button class="px-3 py-1.5 rounded text-label-code font-label-code bg-primary-container text-carbon-accent font-bold">전체 개요</button>
-<button class="px-3 py-1.5 rounded text-label-code font-label-code text-on-surface-variant hover:text-pure-white transition-colors">스택 &amp; 부품 기술</button>
-<button class="px-3 py-1.5 rounded text-label-code font-label-code text-on-surface-variant hover:text-pure-white transition-colors">연대기별 로드맵</button>
-<button class="px-3 py-1.5 rounded text-label-code font-label-code text-on-surface-variant hover:text-pure-white transition-colors">글로벌 안전성 &amp; 수상</button>
-</div>
-</div>
-</section>
-<!-- 1. 핵심 메트릭 KPI 카드 4종 (Engineering High-Tech Bento Cards) -->
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<!-- Metric 1: R&D Duration -->
-<div class="glass-tier-1 rounded-lg p-space-lg relative overflow-hidden flex flex-col justify-between">
-<div class="flex justify-between items-start">
-<span class="font-label-code text-label-code text-text-muted">CONTINUOUS R&amp;D</span>
-<span class="p-1 rounded bg-hyundai-deep-navy text-primary">
-<span class="material-symbols-outlined text-[18px]" data-icon="history_toggle_off">history_toggle_off</span>
-</span>
-</div>
-<div class="my-space-md">
-<div class="flex items-baseline gap-1">
-<span class="font-display-hero text-headline-lg font-bold text-pure-white tracking-tight">27</span>
-<span class="font-headline-sm text-primary">YEARS</span>
-</div>
-<p class="font-label-code text-label-code text-primary mt-1">1998 ▷ 2025 무탄소 모빌리티</p>
-</div>
-<!-- Sparkline Timeline Progress Bar -->
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden flex">
-<div class="bg-primary h-full w-[35%]" title="Mercury &amp; Polaris (1998~2009)"></div>
-<div class="bg-hydrogen-cyan h-full w-[25%]" title="Tucson ix Mass Prod (2013)"></div>
-<div class="bg-secondary h-full w-[40%]" title="NEXO &amp; INITIUM (2018~2025)"></div>
-</div>
-<span class="font-label-code text-[11px] text-text-muted mt-2">머큐리 7인 파견 ▷ 이니시움 글로벌 비전</span>
-</div>
-<!-- Metric 2: Global Passenger FCEV Share -->
-<div class="glass-tier-1 rounded-lg p-space-lg relative overflow-hidden flex flex-col justify-between border-t-2 border-t-hydrogen-cyan">
-<div class="flex justify-between items-start">
-<span class="font-label-code text-label-code text-text-muted">GLOBAL CUMULATIVE MARKET</span>
-<span class="p-1 rounded bg-hyundai-deep-navy text-primary">
-<span class="material-symbols-outlined text-[18px]" data-icon="trophy">trophy</span>
-</span>
-</div>
-<div class="my-space-md">
-<div class="flex items-baseline gap-1">
-<span class="font-display-hero text-headline-lg font-bold text-hydrogen-cyan tracking-tight">NO.1</span>
-<span class="font-body-sm text-on-surface-variant font-medium">승용 FCEV 누적 1위</span>
-</div>
-<p class="font-label-code text-label-code text-text-muted mt-1">넥쏘(NEXO) 글로벌 시장 주도</p>
-</div>
-<!-- Mini horizontal gauge -->
-<div>
-<div class="flex justify-between font-label-code text-[11px] text-on-surface-variant mb-1">
-<span>현대자동차 넥쏘 (점유율)</span>
-<span class="text-primary font-bold">54.2%</span>
-</div>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-hydrogen-cyan h-full w-[54.2%] hydro-glow-subtle"></div>
-</div>
-</div>
-</div>
-<!-- Metric 3: Stack Weight & Volume Reduction -->
-<div class="glass-tier-1 rounded-lg p-space-lg relative overflow-hidden flex flex-col justify-between">
-<div class="flex justify-between items-start">
-<span class="font-label-code text-label-code text-text-muted">SEPARATOR INNOVATION</span>
-<span class="p-1 rounded bg-hyundai-deep-navy text-primary">
-<span class="material-symbols-outlined text-[18px]" data-icon="layers">layers</span>
-</span>
-</div>
-<div class="my-space-md">
-<div class="flex items-baseline gap-1">
-<span class="font-display-hero text-headline-lg font-bold text-pure-white tracking-tight">-50%</span>
-<span class="font-headline-sm text-primary">두께·중량 절감</span>
-</div>
-<p class="font-label-code text-label-code text-text-muted mt-1">흑연분리판 ▷ 고정밀 금속분리판</p>
-</div>
-<!-- Metric comparison visual indicator -->
-<div class="flex items-center justify-between text-label-code font-label-code bg-surface-container-low px-2 py-1.5 rounded">
-<span class="text-text-muted">원가 절감율</span>
-<span class="text-primary font-bold">▲ 85% 양산성 향상</span>
-</div>
-</div>
-<!-- Metric 4: Safety & Air-Tightness -->
-<div class="glass-tier-1 rounded-lg p-space-lg relative overflow-hidden flex flex-col justify-between border-t-2 border-t-primary">
-<div class="flex justify-between items-start">
-<span class="font-label-code text-label-code text-text-muted">SAFETY &amp; AIR-TIGHTNESS</span>
-<span class="p-1 rounded bg-hyundai-deep-navy text-primary">
-<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
-</span>
-</div>
-<div class="my-space-md">
-<div class="flex items-baseline gap-1">
-<span class="font-display-hero text-headline-lg font-bold text-pure-white tracking-tight">5-STAR</span>
-<span class="font-body-sm text-primary font-semibold">Euro NCAP 최초</span>
-</div>
-<p class="font-label-code text-label-code text-text-muted mt-1">세계 10대 엔진상 (WardsAuto 2019)</p>
-</div>
-<div class="flex items-center gap-2">
-<span class="inline-flex items-center gap-1 font-label-code text-[11px] text-primary">
-<span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
-            기밀성 결함 0건
-          </span>
-<span class="inline-flex items-center gap-1 font-label-code text-[11px] text-text-muted">
-<span class="material-symbols-outlined text-xs" data-icon="security">security</span>
-            700bar 탱크 극한 테스트
-          </span>
-</div>
-</div>
-</section>
-<!-- 2. Interactive Timeline & Milestones Architecture Diagram (연대기 발전 로드맵 파이프라인) -->
-<section class="glass-tier-1 rounded-lg p-space-xl flex flex-col gap-space-lg">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm border-b border-border-glass pb-space-md">
-<div>
-<div class="flex items-center gap-2">
-<span class="w-3 h-3 rounded-full bg-hydrogen-cyan hydro-glow-subtle"></span>
-<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-pure-white">
-              27-YEAR FCEV EVOLUTION PIPELINE
-            </h2>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1">
-            황무지 개척에서 기술 독립과 양산화, 그리고 미래 수소 사회 비전으로 이어진 5대 마일스톤 아키텍처
-          </p>
-</div>
-<span class="font-label-code text-label-code text-primary bg-surface-container px-3 py-1 rounded border border-border-cyan-subtle">
-          1998 - 2024 MILESTONE SCHEMATIC
-        </span>
-</div>
-<!-- Timeline 5 Steps Grid Pipeline -->
-<div class="grid grid-cols-1 lg:grid-cols-5 gap-space-md relative">
-<!-- Step 1: 1998 머큐리 프로젝트 -->
-<div class="glass-tier-2 rounded-lg p-space-md flex flex-col justify-between border-l-2 border-l-hydrogen-cyan relative group hover:border-cyan-subtle transition-all" id="mercury">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-code text-label-code text-primary bg-hyundai-deep-navy/80 px-2 py-0.5 rounded">PHASE 01</span>
-<span class="font-label-code text-label-badge text-pure-white">1998 - 2001</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">머큐리 프로젝트</h3>
-<p class="font-label-code text-[11px] text-text-muted mb-3">Mercury Project • 미국 UTC 파트너십</p>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>아폴로 11호 수소연료전지 원리 착안 착수</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>7인 선발 연구진 시차 극복 주야간 교대 근무</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>2,600여 건 핵심 기술 데이터 축적 교환</span>
-</li>
-</ul>
-</div>
-<div class="mt-4 pt-3 border-t border-border-glass/40">
-<span class="font-label-badge text-[11px] text-hydrogen-glow flex items-center gap-1">
-<span class="material-symbols-outlined text-xs" data-icon="emoji_events">emoji_events</span>
-              2001 미쉐린 챌린지 비벤덤 수상
-            </span>
-</div>
-</div>
-<!-- Step 2: 2004 폴라리스 프로젝트 -->
-<div class="glass-tier-2 rounded-lg p-space-md flex flex-col justify-between border-l-2 border-l-primary relative group hover:border-cyan-subtle transition-all" id="polaris">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-code text-label-code text-primary bg-hyundai-deep-navy/80 px-2 py-0.5 rounded">PHASE 02</span>
-<span class="font-label-code text-label-badge text-pure-white">2004 - 2009</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">폴라리스 프로젝트</h3>
-<p class="font-label-code text-[11px] text-text-muted mb-3">Polaris Project • 독자 스택 자립</p>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>기술 자립의 북극성: 독자 스택 설계 착수</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span><strong>400여 장 흑연분리판</strong> 연구원 정밀 수작업 적층</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>2005 마북 친환경 기술 연구소 뼈대 설립</span>
-</li>
-</ul>
-</div>
-<div class="mt-4 pt-3 border-t border-border-glass/40">
-<span class="font-label-badge text-[11px] text-primary flex items-center gap-1">
-<span class="material-symbols-outlined text-xs" data-icon="workspace_premium">workspace_premium</span>
-              2008~2009 북미 로드 투어 완주
-            </span>
-</div>
-</div>
-<!-- Step 3: 2013 투싼ix 양산 -->
-<div class="glass-tier-2 rounded-lg p-space-md flex flex-col justify-between border-l-2 border-l-hydrogen-cyan relative group hover:border-cyan-subtle transition-all" id="tucson">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-code text-label-code text-primary bg-hyundai-deep-navy/80 px-2 py-0.5 rounded">PHASE 03</span>
-<span class="font-label-code text-label-badge text-pure-white">2013</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">투싼ix Fuel Cell</h3>
-<p class="font-label-code text-[11px] text-text-muted mb-3">Tucson ix • 세계 최초 양산화</p>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>금융위기 속 '1,000대 양산 판매' 과감한 승부수</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span><strong>금속분리판 기술 전환</strong>: 부피·원가 획기적 감축</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>유럽 시장 1,000대 인도 달성, 상용성 입증</span>
-</li>
-</ul>
-</div>
-<div class="mt-4 pt-3 border-t border-border-glass/40">
-<span class="font-label-badge text-[11px] text-pure-white bg-primary-container px-2 py-0.5 rounded text-carbon-accent font-bold inline-flex items-center gap-1">
-<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
-              세계 최초 FCEV 양산 성공
-            </span>
-</div>
-</div>
-<!-- Step 4: 2018 넥쏘 -->
-<div class="glass-tier-2 rounded-lg p-space-md flex flex-col justify-between border-l-2 border-l-secondary relative group hover:border-cyan-subtle transition-all" id="nexo">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-code text-label-code text-primary bg-hyundai-deep-navy/80 px-2 py-0.5 rounded">PHASE 04</span>
-<span class="font-label-code text-label-badge text-pure-white">2018 - 현재</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">넥쏘 (NEXO)</h3>
-<p class="font-label-code text-[11px] text-text-muted mb-3">Dedicated Platform • 글로벌 1위</p>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>수소전기차 전용 아키텍처 독자 플랫폼 적용</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>누적 승용 수소전기차 전 세계 판매량 1위 점유</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>수소연료전지 시스템 유럽/해외 수출 개시</span>
-</li>
-</ul>
-</div>
-<div class="mt-4 pt-3 border-t border-border-glass/40">
-<span class="font-label-badge text-[11px] text-primary flex items-center gap-1">
-<span class="material-symbols-outlined text-xs" data-icon="grade">grade</span>
-              Euro NCAP 5-Star &amp; 10대 엔진
-            </span>
-</div>
-</div>
-<!-- Step 5: 2024 이니시움 -->
-<div class="glass-tier-2 rounded-lg p-space-md flex flex-col justify-between border-l-2 border-l-tertiary-container relative group hover:border-cyan-subtle transition-all hydro-border-glow" id="initium">
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="font-label-code text-label-code text-carbon-accent bg-hydrogen-cyan px-2 py-0.5 rounded font-bold">CURRENT</span>
-<span class="font-label-code text-label-badge text-pure-white">2024 - 2025+</span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">이니시움 (INITIUM)</h3>
-<p class="font-label-code text-[11px] text-text-muted mb-3">Latin: '시작' • 수소 사회 선봉장</p>
-<ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant">
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>2024.10.31 'Clearly Committed' 공개</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>무탄소·접근성·공평성의 차세대 3원칙 수립</span>
-</li>
-<li class="flex items-start gap-1.5">
-<span class="material-symbols-outlined text-xs text-primary mt-1" data-icon="radio_button_checked">radio_button_checked</span>
-<span>모빌리티를 넘어 친환경 에너지 생태계 통합</span>
-</li>
-</ul>
-</div>
-<div class="mt-4 pt-3 border-t border-border-glass/40">
-<span class="font-label-badge text-[11px] text-tertiary flex items-center gap-1">
-<span class="material-symbols-outlined text-xs" data-icon="flag">flag</span>
-              27년 올곧은 신념의 결정체
-            </span>
-</div>
-</div>
-</div>
-</section>
-<!-- 3. 기술 심층 분석: 연료전지 스택(Stack) 공학 구조도 & 소재 비교 인포그래픽 -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-<!-- Left: Stack Technical Diagram & Layering Breakdown (7 Cols) -->
-<div class="lg:col-span-7 glass-tier-1 rounded-lg p-space-xl flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between border-b border-border-glass pb-space-sm mb-space-md">
-<div>
-<span class="font-label-code text-label-code text-primary">ENGINEERING BLUEPRINT</span>
-<h3 class="font-headline-md text-headline-md text-pure-white">연료전지 스택(Fuel Cell Stack) 내부 아키텍처</h3>
-</div>
-<span class="font-label-badge text-label-badge px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-border-glass">
-              400+ CELL STACK CORE
-            </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
-            수소(H₂)와 공기 중 산소(O₂)의 전기화학적 촉매 반응으로 전력과 순수한 물(H₂O)만을 배출하는 친환경 발전원. 미세 가스 누출조차 허용치 않는 고밀도 적층 기술.
-          </p>
-<!-- Technical Layered Stack Schematic (Visual Layering in HTML/CSS) -->
-<div class="bg-surface-container-low rounded-lg p-space-md border border-border-glass space-y-2.5 relative">
-<div class="text-[11px] font-label-code text-text-muted uppercase tracking-wider mb-2 flex justify-between">
-<span>Stack Explosion Schematic</span>
-<span class="text-primary">가스 기밀성 100% 설계</span>
-</div>
-<!-- Layer 1: End Plate & Pressure Module -->
-<div class="flex items-center justify-between p-2.5 rounded bg-surface-container border-l-4 border-l-text-muted border border-border-glass">
-<div class="flex items-center gap-2">
-<span class="font-label-code text-xs px-2 py-0.5 rounded bg-surface-variant text-aero-silver font-bold">01</span>
-<div>
-<h4 class="font-label-code text-body-sm font-bold text-pure-white">엔드 플레이트 &amp; 인슐레이터 (End Plates &amp; Tension Rods)</h4>
-<p class="text-xs text-text-muted">400여 장의 셀을 균일한 하중으로 체결하여 가스 누설을 방지하는 구조 지지대</p>
-</div>
-</div>
-<span class="font-label-code text-[11px] text-primary">고강도 경량화</span>
-</div>
-<!-- Layer 2: Separator Plate -->
-<div class="flex items-center justify-between p-2.5 rounded bg-hyundai-deep-navy/60 border-l-4 border-l-hydrogen-cyan border border-border-cyan-subtle">
-<div class="flex items-center gap-2">
-<span class="font-label-code text-xs px-2 py-0.5 rounded bg-hydrogen-cyan text-carbon-accent font-bold">02</span>
-<div>
-<h4 class="font-label-code text-body-sm font-bold text-pure-white">정밀 박판 분리판 (Bipolar Plate)</h4>
-<p class="text-xs text-on-surface-variant">수소/공기 공급 유로(Channel) 형성 및 냉각수 흐름 제어, 전기 전도체 역할</p>
-</div>
-</div>
-<span class="font-label-code text-[11px] text-hydrogen-cyan font-bold">금속 박판화 혁신</span>
-</div>
-<!-- Layer 3: Gas Diffusion Layer (GDL) -->
-<div class="flex items-center justify-between p-2.5 rounded bg-surface-container border-l-4 border-l-primary border border-border-glass">
-<div class="flex items-center gap-2">
-<span class="font-label-code text-xs px-2 py-0.5 rounded bg-surface-variant text-aero-silver font-bold">03</span>
-<div>
-<h4 class="font-label-code text-body-sm font-bold text-pure-white">가스 확산층 (GDL - Gas Diffusion Layer)</h4>
-<p class="text-xs text-text-muted">탄소 섬유 다공성 시트로 반응 가스를 균일하게 확산하고 생성된 물을 배출</p>
-</div>
-</div>
-<span class="font-label-code text-[11px] text-secondary">미세 물관리 핵심</span>
-</div>
-<!-- Layer 4: MEA Catalyst -->
-<div class="flex items-center justify-between p-2.5 rounded bg-hyundai-deep-navy/80 border-l-4 border-l-tertiary-container border border-border-cyan-subtle">
-<div class="flex items-center gap-2">
-<span class="font-label-code text-xs px-2 py-0.5 rounded bg-tertiary-container text-carbon-accent font-bold">04</span>
-<div>
-<h4 class="font-label-code text-body-sm font-bold text-pure-white">막전극접합체 (MEA - Membrane Electrode Assembly)</h4>
-<p class="text-xs text-on-surface-variant">백금 촉매층과 고분자 전해질막으로 구성되어 수소 이온 분리 및 기전력 발생</p>
-</div>
-</div>
-<span class="font-label-code text-[11px] text-tertiary font-bold">전기화학 반응 코어</span>
-</div>
-</div>
-</div>
-<div class="mt-space-md pt-space-sm border-t border-border-glass flex flex-wrap items-center justify-between gap-2">
-<div class="flex items-center gap-4 text-label-code text-xs text-text-muted">
-<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-hydrogen-cyan"></span> 수소 산화반응 (Anode)</span>
-<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> 산소 환원반응 (Cathode)</span>
-<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pure-white"></span> 배출물: 순수 H₂O</span>
-</div>
-<span class="font-label-code text-xs text-primary font-bold">에너지 효율 &gt; 60%</span>
-</div>
-</div>
-<!-- Right: 소재 혁신 비교 매트릭스 (흑연분리판 vs 금속분리판) (5 Cols) -->
-<div class="lg:col-span-5 glass-tier-1 rounded-lg p-space-xl flex flex-col justify-between">
-<div>
-<div class="border-b border-border-glass pb-space-sm mb-space-md">
-<span class="font-label-code text-label-code text-primary">MATERIAL REVOLUTION</span>
-<h3 class="font-headline-md text-headline-md text-pure-white">흑연분리판 vs 금속분리판</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2004 폴라리스 ▷ 2013 투싼ix 세계 최초 양산 전환의 열쇠</p>
-</div>
-<!-- Comparison Metrics with Visual Comparison Bars -->
-<div class="space-y-space-md">
-<!-- Metric A: 두께 및 부피 -->
-<div class="bg-surface-container p-space-sm rounded-lg border border-border-glass">
-<div class="flex justify-between items-center text-label-code text-xs mb-1.5">
-<span class="text-pure-white font-bold">분리판 박판 두께 (Thickness)</span>
-<span class="text-hydrogen-cyan font-bold">50% 이상 슬림화</span>
-</div>
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-text-muted">초기 흑연</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-outline w-[90%] h-full rounded"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-text-muted">두껍고 취성</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-primary">금속분리판</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-hydrogen-cyan w-[42%] h-full rounded hydro-glow-subtle"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-primary font-bold">초박판</span>
-</div>
-</div>
-</div>
-<!-- Metric B: 대량 양산성 (Mass Production Speed) -->
-<div class="bg-surface-container p-space-sm rounded-lg border border-border-glass">
-<div class="flex justify-between items-center text-label-code text-xs mb-1.5">
-<span class="text-pure-white font-bold">스택 조립 및 양산성 (Process Autom.)</span>
-<span class="text-primary font-bold">수작업 ▷ 고속 프레스 자동화</span>
-</div>
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-text-muted">초기 흑연</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-outline w-[25%] h-full rounded"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-text-muted">400장 수작업</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-primary">금속분리판</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-primary w-[95%] h-full rounded"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-primary font-bold">1,000대+ 양산</span>
-</div>
-</div>
-</div>
-<!-- Metric C: 원가 절감 지표 (Cost Index) -->
-<div class="bg-surface-container p-space-sm rounded-lg border border-border-glass">
-<div class="flex justify-between items-center text-label-code text-xs mb-1.5">
-<span class="text-pure-white font-bold">스택 제조 원가 지수 (Cost Index)</span>
-<span class="text-secondary font-bold">소재비 및 공정비 대폭 절감</span>
-</div>
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-text-muted">초기 흑연</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-outline w-[85%] h-full rounded"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-text-muted">고비용 소싱</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="w-16 text-[11px] font-label-code text-primary">금속분리판</span>
-<div class="flex-1 bg-surface-container-high h-2 rounded">
-<div class="bg-secondary w-[30%] h-full rounded"></div>
-</div>
-<span class="w-12 text-right font-label-code text-xs text-primary font-bold">경쟁력 확보</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Technical Takeaway Box -->
-<div class="mt-space-md p-space-sm rounded bg-surface-container-low border border-border-cyan-subtle">
-<p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-<strong class="text-primary">💡 엔지니어링 의의:</strong> 흑연의 취성(깨짐성) 한계를 극복하고 금속 정밀 성형 코팅 기술을 접목함으로써, 2013년 세계 최초 수소전기차 양산(투싼ix)과 이후 넥쏘의 글로벌 독보적 신뢰성을 뒷받침했습니다.
-          </p>
-</div>
-</div>
-</section>
-<!-- 4. 글로벌 실적 & R&D 인프라 (Global Market Dominance & Data Exchange) -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-<!-- Left: Global FCEV Passenger Market Share Comparison (7 Cols) -->
-<div class="lg:col-span-7 glass-tier-1 rounded-lg p-space-xl flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between border-b border-border-glass pb-space-sm mb-space-md">
-<div>
-<span class="font-label-code text-label-code text-primary">GLOBAL VOLUME &amp; ADOPTION</span>
-<h3 class="font-headline-md text-headline-md text-pure-white">글로벌 승용 FCEV 누적 판매 및 점유율</h3>
-</div>
-<span class="font-label-code text-label-code text-hydrogen-cyan bg-hyundai-deep-navy px-2.5 py-1 rounded">
-              MARKET LEADER
-            </span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
-            2018년 전용 플랫폼 넥쏘(NEXO) 출시 이후 세계 시장을 견인하며 기술 수출과 대중화를 이끈 현대자동차의 누적 점유율 분석.
-          </p>
-<!-- Analytical Bar Chart Representation -->
-<div class="space-y-4">
-<!-- Brand 1: Hyundai Motor (NEXO & Fleet) -->
-<div>
-<div class="flex justify-between font-label-code text-xs text-pure-white mb-1">
-<span class="font-bold flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-hydrogen-cyan"></span>
-                  현대자동차 (Hyundai NEXO / Tucson ix)
-                </span>
-<span class="text-primary font-bold">54.2% (글로벌 1위)</span>
-</div>
-<div class="w-full bg-surface-container-high h-5 rounded overflow-hidden flex items-center p-0.5">
-<div class="bg-gradient-to-r from-hyundai-deep-navy via-primary-container to-hydrogen-cyan h-full rounded hydro-glow-subtle flex items-center justify-end pr-2 font-label-code text-[10px] text-carbon-accent font-bold" style="width: 54.2%;">
-                  38,000+ 대 누적 보급
-                </div>
-</div>
-</div>
-<!-- Competitor A -->
-<div>
-<div class="flex justify-between font-label-code text-xs text-on-surface-variant mb-1">
-<span class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
-                  글로벌 경쟁사 T사 (일본)
-                </span>
-<span class="text-text-muted">34.8%</span>
-</div>
-<div class="w-full bg-surface-container-high h-4 rounded overflow-hidden flex items-center p-0.5">
-<div class="bg-surface-variant h-full rounded" style="width: 34.8%;"></div>
-</div>
-</div>
-<!-- Competitor B -->
-<div>
-<div class="flex justify-between font-label-code text-xs text-on-surface-variant mb-1">
-<span class="flex items-center gap-1.5">
-<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
-                  기타 유럽/북미 제조사
-                </span>
-<span class="text-text-muted">11.0%</span>
-</div>
-<div class="w-full bg-surface-container-high h-4 rounded overflow-hidden flex items-center p-0.5">
-<div class="bg-surface-container-highest h-full rounded" style="width: 11%;"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Metric highlights pill array -->
-<div class="mt-space-lg pt-space-md border-t border-border-glass grid grid-cols-3 gap-2 text-center font-label-code">
-<div class="p-2 rounded bg-surface-container">
-<span class="text-[11px] text-text-muted block">최고 안전 등급</span>
-<span class="text-primary font-bold text-xs">Euro NCAP 5-Star</span>
-</div>
-<div class="p-2 rounded bg-surface-container">
-<span class="text-[11px] text-text-muted block">엔진 부문 석권</span>
-<span class="text-hydrogen-cyan font-bold text-xs">세계 10대 엔진상</span>
-</div>
-<div class="p-2 rounded bg-surface-container">
-<span class="text-[11px] text-text-muted block">연료전지 시스템</span>
-<span class="text-secondary font-bold text-xs">유럽/글로벌 수출</span>
-</div>
-</div>
-</div>
-<!-- Right: 2,600건 기술교환 & R&D 인프라 요약 (5 Cols) -->
-<div class="lg:col-span-5 glass-tier-1 rounded-lg p-space-xl flex flex-col justify-between">
-<div>
-<div class="border-b border-border-glass pb-space-sm mb-space-md">
-<span class="font-label-code text-label-code text-primary">R&amp;D INCEPTION METRICS</span>
-<h3 class="font-headline-md text-headline-md text-pure-white">마북 친환경 연구소 &amp; 지식 자산</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">시차를 잊은 7인의 헌신에서 출발한 국가 전략 기술 자립화</p>
-</div>
-<div class="grid grid-cols-2 gap-space-sm">
-<div class="p-space-md rounded-lg bg-surface-container-low border border-border-glass flex flex-col justify-between">
-<span class="material-symbols-outlined text-primary text-headline-sm" data-icon="sync_alt">sync_alt</span>
-<div class="mt-2">
-<span class="font-display-hero text-headline-md font-bold text-pure-white">2,600+</span>
-<p class="font-label-code text-[11px] text-text-muted mt-0.5">머큐리 프로젝트 기간 교환된 핵심 기술 문서</p>
-</div>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low border border-border-glass flex flex-col justify-between">
-<span class="material-symbols-outlined text-hydrogen-cyan text-headline-sm" data-icon="domain">domain</span>
-<div class="mt-2">
-<span class="font-display-hero text-headline-md font-bold text-pure-white">2005</span>
-<p class="font-label-code text-[11px] text-text-muted mt-0.5">한국 최초 독자 엔진 탄생지 마북에 R&amp;D 기지 건립</p>
-</div>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low border border-border-glass flex flex-col justify-between">
-<span class="material-symbols-outlined text-secondary text-headline-sm" data-icon="group">group</span>
-<div class="mt-2">
-<span class="font-display-hero text-headline-md font-bold text-pure-white">7 PIONEERS</span>
-<p class="font-label-code text-[11px] text-text-muted mt-0.5">미국 UTC 파견 7인 연구진의 주야간 교대 연구</p>
-</div>
-</div>
-<div class="p-space-md rounded-lg bg-surface-container-low border border-border-glass flex flex-col justify-between">
-<span class="material-symbols-outlined text-primary text-headline-sm" data-icon="compress">compress</span>
-<div class="mt-2">
-<span class="font-display-hero text-headline-md font-bold text-pure-white">700 BAR</span>
-<p class="font-label-code text-[11px] text-text-muted mt-0.5">초고압 수소 저장 탱크 안전성 극한 검증</p>
-</div>
-</div>
-</div>
-</div>
-<div class="mt-space-md p-space-sm rounded bg-hyundai-deep-navy/40 border border-border-glass flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
-<p class="font-label-code text-[11px] text-on-surface-variant">
-            상용화 예측이 불가능했던 시절, 정몽구 명예회장의 전폭적 결단과 지원이 오늘의 원천 기술을 완성했습니다.
-          </p>
-</div>
-</div>
-</section>
-<!-- 5. 미래 수소 비전 매트릭스: 이니시움(INITIUM) & 수소 사회 3원칙 & 최고경영자 메시지 -->
-<section class="glass-tier-1 rounded-lg p-space-xl flex flex-col gap-space-xl border-t-2 border-t-hydrogen-cyan">
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm border-b border-border-glass pb-space-md">
-<div>
-<span class="font-label-badge text-label-badge text-hydrogen-cyan bg-hyundai-deep-navy/80 px-2.5 py-1 rounded inline-block mb-1">
-            2024.10.31 NEXT BLUEPRINT
-          </span>
-<h2 class="font-headline-lg text-headline-md lg:text-headline-lg text-pure-white">
-            차세대 수소전기차 콘셉트카 '이니시움(INITIUM)' &amp; 수소 사회 3원칙
-          </h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-1">
-            라틴어로 '시작'을 의미하는 이니시움. 수소 모빌리티를 넘어 모든 생태계에 에너지가 흐르는 수소 사회의 선봉장.
-          </p>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-code text-label-code px-3 py-1.5 rounded bg-surface-container text-pure-white border border-border-cyan-subtle">
-            Clearly Committed: 올곧은 신념
-          </span>
-</div>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-<!-- Left: 수소 사회 3원칙 3축 밸런스 매트릭스 (7 Cols) -->
-<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-space-md">
-<!-- Pillar 1: 무탄소 (Zero-Emission) -->
-<div class="bg-surface-container-low p-space-lg rounded-lg border border-border-glass relative overflow-hidden flex flex-col justify-between group hover:border-hydrogen-cyan transition-colors">
-<div>
-<div class="w-10 h-10 rounded-lg bg-hyundai-deep-navy flex items-center justify-center text-primary mb-3">
-<span class="material-symbols-outlined" data-icon="eco">eco</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">무탄소</h4>
-<span class="font-label-code text-xs text-primary font-semibold">Zero-Emission</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
-                운행 중 배출가스 제로. 대기 중 미세먼지를 정화하며 오직 순수한 물(H₂O)만을 배출하는 지속가능한 미래 에너지.
-              </p>
-</div>
-<div class="mt-4 pt-2 border-t border-border-glass text-label-code text-[11px] text-text-muted">
-              공기 정화 필터링 기능 탑재
+        </div>
+
+        <div class="model-layout">
+          <div class="model-stage">
+            <canvas id="pipe" aria-label="속이 뚫린 3D 배관"></canvas>
+            <output id="hoverReading" hidden></output>
+            <div class="camera-buttons">
+              <button id="resetView">입체</button>
+              <button id="viewEnd">관 끝</button>
+              <button id="viewSide">측면</button>
             </div>
-</div>
-<!-- Pillar 2: 접근성 (Accessibility) -->
-<div class="bg-surface-container-low p-space-lg rounded-lg border border-border-glass relative overflow-hidden flex flex-col justify-between group hover:border-hydrogen-cyan transition-colors">
-<div>
-<div class="w-10 h-10 rounded-lg bg-hyundai-deep-navy flex items-center justify-center text-hydrogen-cyan mb-3">
-<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">접근성</h4>
-<span class="font-label-code text-xs text-hydrogen-cyan font-semibold">Accessibility</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
-                충전 인프라의 편리한 확충과 승용부터 상용(트럭/버스), 발전기까지 누구나 쉽게 활용할 수 있는 모빌리티 생태계.
-              </p>
-</div>
-<div class="mt-4 pt-2 border-t border-border-glass text-label-code text-[11px] text-text-muted">
-              5분 내외 초고속 수소 충전
-            </div>
-</div>
-<!-- Pillar 3: 공평성 (Equity) -->
-<div class="bg-surface-container-low p-space-lg rounded-lg border border-border-glass relative overflow-hidden flex flex-col justify-between group hover:border-hydrogen-cyan transition-colors">
-<div>
-<div class="w-10 h-10 rounded-lg bg-hyundai-deep-navy flex items-center justify-center text-secondary mb-3">
-<span class="material-symbols-outlined" data-icon="balance">balance</span>
-</div>
-<h4 class="font-headline-sm text-headline-sm text-pure-white font-bold mb-1">공평성</h4>
-<span class="font-label-code text-xs text-secondary font-semibold">Energy Equity</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
-                지역과 자원의 편중에 구애받지 않고 모든 인류에게 보편적으로 제공되는 깨끗하고 공평한 에너지 전환 실현.
-              </p>
-</div>
-<div class="mt-4 pt-2 border-t border-border-glass text-label-code text-[11px] text-text-muted">
-              에너지 불평등 해소 솔루션
-            </div>
-</div>
-</div>
-<!-- Right: 장재훈 사장 발표문 인용 카드 (5 Cols) -->
-<div class="lg:col-span-5 bg-surface-container rounded-lg p-space-lg border-l-4 border-l-hydrogen-cyan border border-border-glass relative">
-<span class="material-symbols-outlined text-4xl text-primary/30 absolute right-4 top-4" data-icon="format_quote">format_quote</span>
-<div class="flex items-center gap-2 mb-3">
-<span class="w-2 h-2 rounded-full bg-hydrogen-cyan"></span>
-<span class="font-label-code text-xs text-primary font-bold tracking-wider uppercase">Executive Commitment</span>
-</div>
-<blockquote class="font-body-md text-body-md text-aero-silver italic leading-relaxed">
-            "지난 27년간 현대자동차가 흔들림 없이 도전하고 결단할 수 있었던 것은 수소의 가치에 대한 올곧은 신념이 있었기 때문입니다. 수소는 미래 세대를 위한 탄소를 배출하지 않는 에너지일 뿐 아니라 접근성이 높고, 따라서 공평한 에너지입니다. 현대자동차는 온 역량과 마음을 다해 누구나, 모든 것에, 어디에나 수소가 쓰이는 세상을 보여 드리겠습니다."
-          </blockquote>
-<div class="mt-4 pt-3 border-t border-border-glass flex items-center justify-between">
-<div>
-<p class="font-headline-sm text-body-md font-bold text-pure-white">장재훈 대표이사 사장</p>
-<p class="font-label-code text-xs text-text-muted">현대자동차 주식회사 (2024.10.31 콘셉트카 이니시움 공개 현장)</p>
-</div>
-<span class="material-symbols-outlined text-primary text-xl" data-icon="verified">verified</span>
-</div>
-</div>
-</div>
-</section>
-<!-- 6. 대시보드 하단 Quick Action & Data Export Center -->
-<section class="glass-tier-1 rounded-lg p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md">
-<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-headline-md" data-icon="dataset">dataset</span>
-</div>
-<div>
-<h4 class="font-headline-sm text-body-lg font-bold text-pure-white">FCEV 27-Year Technical Dataset &amp; Whitepaper</h4>
-<p class="font-body-sm text-body-sm text-text-muted">머큐리(1998)부터 이니시움(2024)까지의 스택 공학 규격 및 연대기 원문 데이터</p>
-</div>
-</div>
-<div class="flex items-center gap-space-sm w-full md:w-auto">
-<button class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-label-code text-label-code bg-surface-container text-aero-silver border border-border-glass hover:text-primary transition-all duration-200 flex items-center justify-center gap-1.5" type="button">
-<span class="material-symbols-outlined text-base" data-icon="download">download</span>
-<span>기술 규격 시트 (PDF)</span>
-</button>
-<button class="flex-1 md:flex-initial px-5 py-2 rounded-lg font-label-code text-label-code bg-primary-container text-carbon-accent font-bold hover:brightness-110 hydro-glow-subtle transition-transform active:scale-95 duration-150 flex items-center justify-center gap-1.5" type="button">
-<span class="material-symbols-outlined text-base" data-icon="open_in_new">open_in_new</span>
-<span>수소 모빌리티 아카이브 전체 조회</span>
-</button>
-</div>
-</section>
+            <p class="stage-help">드래그로 회전, 휠로 확대, 측정점 클릭으로 선택</p>
+          </div>
+
+          <aside class="model-inspector">
+            <section class="alerts">
+              <h3>두께 경고와 재측정</h3>
+              <label class="threshold">실측 경고 기준 <span class="field"><input id="threshold" type="number" min="0.01" step="0.1" value="3"><i>mm 미만</i></span></label>
+              <div id="alerts" aria-live="polite"></div>
+            </section>
+            <section>
+              <h3>측정점 상세</h3>
+              <label for="pointPicker" class="sr-only">측정점 선택</label>
+              <select id="pointPicker"></select>
+              <div id="info"></div>
+            </section>
+            <p class="inspector-note">내경은 설정값으로 고정하고, 외벽 반지름은 내경 ÷ 2 + 측정 두께로 그립니다. 두께만으로는 배관의 편심·타원도를 복원할 수 없습니다.</p>
+          </aside>
+        </div>
+
+        <div class="model-legend">
+          <span>얇음 <b id="legendMin"></b></span>
+          <div class="color-ramp"></div>
+          <span><b id="legendMax"></b> 두꺼움</span>
+          <span class="unmeasured">미측정 기준 형상</span>
+          <span id="viewStatus"></span>
+          <span id="scaleNote">실제 비율 ×1</span>
+        </div>
+        <p class="hint">점은 실측값이고, 점 사이의 표면은 각도·Z 방향 보간으로 만든 추정 형상입니다. 절개 보기로 내벽과 두께 단면을 확인할 수 있습니다.</p>
+      </section>
+
+      <div class="pane" data-pane="groups" hidden>
+      <h2 class="sr-only summary-heading">매칭 요약</h2>
+      <div class="stats">
+        <div><span>좌표 기록</span><strong id="pointCount">0</strong></div>
+        <div><span>Z층 묶음</span><strong id="groupCount">0</strong></div>
+        <div><span>매칭 완료</span><strong id="matchedCount">0</strong></div>
+        <div><span>확인 필요</span><strong id="issueCount">0</strong></div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Z층별 연결</h2>
+            <p>위치 엑셀은 시간순으로 층을 자동 연결합니다. TXT 로그를 쓰면 묶음을 직접 선택할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Z층 / 기록 순서</th><th>좌표 수</th><th>연결할 엑셀 묶음</th><th>상태</th></tr></thead>
+            <tbody id="groups"></tbody>
+          </table>
+        </div>
+      </section>
+      </div>
+
+      <section class="panel" data-pane="plot" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>측정 위치 전개도</h2>
+            <p>가로는 θ, 세로는 보정된 측정 Z(아래쪽이 +), 색은 실측 두께입니다. 보간하지 않은 측정점만 표시합니다. 점을 누르면 3D에서 그 위치를 보여줍니다.</p>
+          </div>
+          <span id="range" class="badge"></span>
+        </div>
+        <canvas id="plot" width="1100" height="320" aria-label="각도와 Z 위치에 따른 실측 두께 분포"></canvas>
+      </section>
+
+      <section class="panel" data-pane="rows" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>매칭 결과</h2>
+            <p>확인이 끝난 묶음만 표시하고 내보냅니다. 엑셀 원본 셀과 위치 원본 행 번호를 함께 보존합니다. 행을 누르면 3D에서 그 점을 보여줍니다.</p>
+          </div>
+          <button id="download" disabled>결과 CSV 다운로드 ↓</button>
+        </div>
+        <div class="table-wrap result-table">
+          <table>
+            <thead><tr><th>묶음</th><th>측정번호</th><th>엔코더 Z (mm)</th><th>측정 Z (mm)</th><th>θ (°)</th><th>두께 (mm)</th><th>엑셀 원본</th><th>위치 원본 행</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="rowNote" class="hint"></p>
+      </section>
+
+    </section>
+
+    <details class="rules">
+      <summary>입력 형식과 매칭 규칙</summary>
+      <div class="rules-grid">
+        <div>
+          <h3>위치 파일</h3>
+          <p>위치 엑셀은 시간순으로 읽고 Z 변화로 층을 나눕니다. 360°는 0°와 같은 위치입니다.</p>
+          <p>TXT는 STOP DETECTED 다음의 <code>Z: 55.00 mm | Theta: 0.00 deg | Mode: THETA</code> 형식을 읽습니다. 모드 전환 안내는 제외하고, Z 또는 THETA 모드의 STOP은 모두 측정으로 셉니다.</p>
+        </div>
+        <div>
+          <h3>두께 엑셀</h3>
+          <p>모든 시트를 순서대로, 각 행의 왼쪽에서 오른쪽으로 읽습니다. <code>[번호]:두께</code> 형식만 추출하므로 제목·날짜는 제외됩니다. XLS는 XLSX로 다시 저장해 주세요.</p>
+        </div>
+        <div>
+          <h3>층 구분과 제외 조건</h3>
+          <p>새 Z층은 이전 묶음의 기준 Z에서 허용 오차 이상 떨어진 위치에서 시작합니다. 같은 층에서 각도가 0°로 돌아와도 새 묶음을 만들지 않습니다.</p>
+          <p>TXT 시작 각도 오류, 측정번호 누락, 개수 불일치, 중복 연결은 내보내기에서 제외합니다. 층을 구분할 수 없을 정도의 이동 오차는 데이터 수집 때 확인해 주세요.</p>
+        </div>
+        <div>
+          <h3>저장</h3>
+          <p>파일은 서버에 업로드하지 않으며, 새로고침하면 입력 데이터가 지워집니다. 결과 CSV는 UTF-8 BOM으로 저장되어 Excel에서 바로 열 수 있습니다.</p>
+        </div>
+      </div>
+    </details>
+
+    <footer>PipeMatch <span>위치는 엔코더에서, 두께는 측정에서.</span></footer>
+  </div>
+
 </main>
-<!-- Footer (Derived verbatim from Shared Components JSON) -->
-<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-border-glass">
-<div class="flex flex-col md:flex-row justify-between items-center w-full px-space-lg md:px-margin max-w-[1320px] mx-auto py-space-xl gap-space-md">
-<!-- Left Copyright Text (Exact string from JSON) -->
-<div class="flex flex-col gap-1 text-center md:text-left">
-<span class="text-headline-sm font-headline-lg font-bold text-pure-white dark:text-pure-white">HYUNDAI HYDROGEN</span>
 
-</div>
-<!-- Footer Navigation Links (Exact strings from JSON) -->
-<div class="flex flex-wrap items-center justify-center gap-space-md text-label-code font-label-code text-body-sm font-body-sm">
-<a class="text-text-muted dark:text-text-muted hover:text-pure-white hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">개인정보 처리방침</a>
-<a class="text-text-muted dark:text-text-muted hover:text-pure-white hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">이용약관</a>
-<a class="text-text-muted dark:text-text-muted hover:text-pure-white hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">현대자동차 공식 홈페이지</a>
-<a class="text-primary dark:text-primary font-bold hover:text-pure-white transition-colors duration-200" href="#">수소 모빌리티 아카이브</a>
-<a class="text-text-muted dark:text-text-muted hover:text-pure-white hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">기술 문의</a>
-</div>
-</div>
-</footer>
-
-
-</body></html>
+<script src="core.js"></script>
+<script src="xlsx.js"></script>
+<script src="surface.js"></script>
+<script src="geometry.js"></script>
+<script src="viewer.js"></script>
+<script src="positions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
